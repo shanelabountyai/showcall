@@ -1279,3 +1279,20 @@ instants or build them from epoch-ms and none is known to be wrong; banning the 
 would force a rewrite of each for no found defect. The two real axis-crossings the lint
 pass surfaced are fixed instead (D-053, D-054). A future `new Date(dayString)` is the
 case the narrower rule cannot see — review catches it, as it caught the speakers form.
+
+## D-056 · 2026-12-14 · Accepted risk: no user accounts, sessions or per-action guards (owner decision, 2026-12-08)
+
+Shane accepts the half of SEC-01 that D-032 left open. showcall has no user
+accounts, no sessions, no second factor and no guard inside each page, server
+action or file route. The one control is D-032's shared password, which
+`proxy.ts` checks on every route, server actions and portals included. Anyone
+with the password can act as any producer or stage manager; the live page's
+`?as=` picks a name and is not authentication.
+
+Why: showcall is a demo with synthetic data only and one audience, whoever is
+given the password. Per-user auth is a new subsystem with no user to serve here.
+
+Revisit if real event data goes in, a second team uses it, or someone needs to
+see less than everything. The fix then is the saas-foundation session kit with
+a guard at the top of every action, page and file route, and a test that every
+`'use server'` export calls it.
